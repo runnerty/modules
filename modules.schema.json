@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/runnerty/modules/master/modules.schema.json",
+  "title": "Runnerty modules",
+  "description": "The list of official Runnerty modules: what each one is, where it lives and which Runnerty versions it supports. Tools read it (Runnerty Studio offers to add these modules to a project); the README can be generated from it.",
+  "type": "object",
+  "required": ["format", "executors", "notifiers", "triggers"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": {
+      "description": "Version of this file's format. Readers refuse a format they do not know.",
+      "const": 1
+    },
+    "updated": { "description": "Date of the last change (YYYY-MM-DD).", "type": "string", "format": "date" },
+    "executors": { "type": "array", "items": { "$ref": "#/definitions/module" } },
+    "notifiers": { "type": "array", "items": { "$ref": "#/definitions/module" } },
+    "triggers": { "type": "array", "items": { "$ref": "#/definitions/module" } }
+  },
+  "definitions": {
+    "module": {
+      "type": "object",
+      "required": ["name", "title", "description", "repository", "runnerty"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "npm package name. Official modules are in the @runnerty scope.",
+          "type": "string",
+          "pattern": "^@runnerty/(executor|notifier|trigger)-[a-z0-9][a-z0-9.-]*$"
+        },
+        "title": {
+          "description": "Short name to show: MySQL, Amazon S3, Schedule.",
+          "type": "string",
+          "maxLength": 60
+        },
+        "description": {
+          "description": "One sentence: what it does. Plain text.",
+          "type": "string",
+          "maxLength": 240
+        },
+        "repository": { "type": "string", "pattern": "^https://github\\.com/runnerty/[A-Za-z0-9._-]+$" },
+        "docs": { "description": "Page of the module in the documentation.", "type": "string", "pattern": "^https://" },
+        "tags": {
+          "description": "Words to search and group by: database, sql, cloud, files, messaging, http…",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "uniqueItems": true
+        },
+        "runnerty": {
+          "description": "Runnerty major versions this module supports, with what to install for each. A major that is not here is not supported.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[1-9][0-9]*$" },
+          "additionalProperties": { "$ref": "#/definitions/support" }
+        },
+        "deprecated": {
+          "description": "Set when the module should not be used for new projects: why, and what to use instead.",
+          "type": "string"
+        }
+      }
+    },
+    "support": {
+      "type": "object",
+      "required": ["tag", "range"],
+      "additionalProperties": false,
+      "properties": {
+        "tag": {
+          "description": "npm dist-tag that installs it: latest, next…",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "range": { "description": "Versions of the module for this Runnerty major (semver range).", "type": "string" },
+        "status": { "description": "How finished it is for this major.", "enum": ["stable", "beta", "alpha"] }
+      }
+    }
+  }
+}

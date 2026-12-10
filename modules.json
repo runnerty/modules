@@ -1,0 +1,598 @@
+{
+  "$schema": "./modules.schema.json",
+  "format": 1,
+  "updated": "2026-12-10",
+  "executors": [
+    {
+      "name": "@runnerty/executor-shell",
+      "title": "Shell",
+      "description": "Runs shell commands on this machine or on a remote one over SSH.",
+      "repository": "https://github.com/runnerty/executor-shell",
+      "tags": ["shell", "ssh", "commands"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-mysql",
+      "title": "MySQL",
+      "description": "Runs queries and SQL files against MySQL, with parameters, and exports results to CSV, XLSX or JSON.",
+      "repository": "https://github.com/runnerty/executor-mysql",
+      "tags": ["database", "sql", "mysql"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-sqlserver",
+      "title": "Microsoft SQL Server",
+      "description": "Runs queries and SQL files against Microsoft SQL Server, optionally through an SSH tunnel.",
+      "repository": "https://github.com/runnerty/executor-sqlserver",
+      "tags": ["database", "sql", "sqlserver"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^5.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^4.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-postgres",
+      "title": "PostgreSQL",
+      "description": "Runs queries and SQL files against PostgreSQL and exports results to CSV, XLSX or JSON.",
+      "repository": "https://github.com/runnerty/executor-postgres",
+      "tags": ["database", "sql", "postgres"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-snowflake",
+      "title": "Snowflake",
+      "description": "Runs queries and SQL files against Snowflake.",
+      "repository": "https://github.com/runnerty/executor-snowflake",
+      "tags": ["database", "sql", "snowflake", "cloud"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^1.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-redis",
+      "title": "Redis",
+      "description": "Runs commands against a Redis server.",
+      "repository": "https://github.com/runnerty/executor-redis",
+      "tags": ["database", "redis", "cache"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-js",
+      "title": "JavaScript",
+      "description": "Runs a function of a JavaScript script in a child process of Node.js.",
+      "repository": "https://github.com/runnerty/executor-js",
+      "tags": ["javascript", "node", "scripts"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-http",
+      "title": "HTTP",
+      "description": "Makes HTTP requests with headers, auth, files sent as a form and pagination, and can save the response to a file.",
+      "repository": "https://github.com/runnerty/executor-http",
+      "tags": ["http", "api", "rest"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-s3",
+      "title": "Amazon S3",
+      "description": "Uploads, downloads, lists and deletes objects in Amazon S3 buckets.",
+      "repository": "https://github.com/runnerty/executor-s3",
+      "tags": ["cloud", "aws", "s3", "files"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-ec2",
+      "title": "Amazon EC2",
+      "description": "Calls methods of the Amazon EC2 API, such as creating a snapshot.",
+      "repository": "https://github.com/runnerty/executor-ec2",
+      "tags": ["cloud", "aws", "ec2"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^0.0.1"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-ftp",
+      "title": "SFTP",
+      "description": "Transfers and manages files over SFTP (SSH); plain FTP and FTPS are not supported.",
+      "repository": "https://github.com/runnerty/executor-ftp",
+      "tags": ["files", "sftp", "ssh", "transfer"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-scp",
+      "title": "SCP",
+      "description": "Copies files to and from remote machines with scp.",
+      "repository": "https://github.com/runnerty/executor-scp",
+      "tags": ["files", "scp", "ssh", "transfer"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-mail",
+      "title": "Mail",
+      "description": "Sends emails with EJS templates and attachments.",
+      "repository": "https://github.com/runnerty/executor-mail",
+      "tags": ["mail", "email", "templates"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-json2csv",
+      "title": "JSON to CSV",
+      "description": "Turns JSON data into a CSV file.",
+      "repository": "https://github.com/runnerty/executor-json2csv",
+      "tags": ["data", "json", "csv", "files"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-csv2json",
+      "title": "CSV to JSON",
+      "description": "Turns a CSV file into JSON.",
+      "repository": "https://github.com/runnerty/executor-csv2json",
+      "tags": ["data", "csv", "json", "files"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-parse-xml-json",
+      "title": "XML/JSON parser",
+      "description": "Converts XML to JSON and JSON to XML.",
+      "repository": "https://github.com/runnerty/executor-parse-xml-json",
+      "tags": ["data", "xml", "json"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-iconv",
+      "title": "Iconv",
+      "description": "Converts the character encoding of a file (for example from ISO-8859-1 to UTF-8).",
+      "repository": "https://github.com/runnerty/executor-iconv",
+      "tags": ["files", "encoding"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^1.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-decompress",
+      "title": "Decompress",
+      "description": "Extracts zip, tar, gzip, 7z and rar archives with the system's command-line tools.",
+      "repository": "https://github.com/runnerty/executor-decompress",
+      "tags": ["files", "archives", "compression"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-filesystem",
+      "title": "Filesystem",
+      "description": "Runs file system operations such as stat, ls and mkdir.",
+      "repository": "https://github.com/runnerty/executor-filesystem",
+      "tags": ["files", "filesystem"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^1.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-wait",
+      "title": "Wait",
+      "description": "Waits a given time: a process that only makes the chain wait.",
+      "repository": "https://github.com/runnerty/executor-wait",
+      "tags": ["wait", "delay", "utility"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-iterable",
+      "title": "Iterable",
+      "description": "Gives a list, from the plan or a JSON file, as the data of its process for a chain to iterate.",
+      "repository": "https://github.com/runnerty/executor-iterable",
+      "tags": ["data", "iteration", "utility"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-image",
+      "title": "Image",
+      "description": "Processes, converts and optimizes images (JPG, PNG, WEBP, SVG and more) with sharp and imagemin.",
+      "repository": "https://github.com/runnerty/executor-image",
+      "tags": ["images", "media"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-pdf",
+      "title": "PDF",
+      "description": "Generates PDF files from HTML with EJS templates.",
+      "repository": "https://github.com/runnerty/executor-pdf",
+      "tags": ["pdf", "documents", "templates"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^1.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-puppeteer-export",
+      "title": "Puppeteer export",
+      "description": "Exports HTML to PDF or images with Puppeteer and EJS templates.",
+      "repository": "https://github.com/runnerty/executor-puppeteer-export",
+      "tags": ["pdf", "images", "browser", "templates"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-cypress",
+      "title": "Cypress",
+      "description": "Runs Cypress tests.",
+      "repository": "https://github.com/runnerty/executor-cypress",
+      "tags": ["testing", "browser"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-check-online-service",
+      "title": "Check online service",
+      "description": "Checks that a web service is online and, optionally, that its page contains a text.",
+      "repository": "https://github.com/runnerty/executor-check-online-service",
+      "tags": ["http", "monitoring"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-amqp",
+      "title": "AMQP",
+      "description": "Publishes messages to an AMQP 0-9-1 broker such as RabbitMQ.",
+      "repository": "https://github.com/runnerty/executor-amqp",
+      "tags": ["messaging", "amqp", "queues"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-mqtt",
+      "title": "MQTT",
+      "description": "Publishes messages to an MQTT broker.",
+      "repository": "https://github.com/runnerty/executor-mqtt",
+      "tags": ["messaging", "mqtt", "iot"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/executor-twitter",
+      "title": "Twitter",
+      "description": "Calls methods of the Twitter API, such as retweeting.",
+      "repository": "https://github.com/runnerty/executor-twitter",
+      "tags": ["social", "twitter"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^2.0.0"
+        }
+      }
+    }
+  ],
+  "notifiers": [
+    {
+      "name": "@runnerty/notifier-console",
+      "title": "Console",
+      "description": "Writes notifications to the console, the log of Runnerty.",
+      "repository": "https://github.com/runnerty/notifier-console",
+      "tags": ["console", "log"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/notifier-mail",
+      "title": "Mail",
+      "description": "Sends notifications by email, with templates.",
+      "repository": "https://github.com/runnerty/notifier-mail",
+      "tags": ["mail", "email", "templates"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/notifier-slack",
+      "title": "Slack",
+      "description": "Sends notifications to Slack channels.",
+      "repository": "https://github.com/runnerty/notifier-slack",
+      "tags": ["chat", "slack", "messaging"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/notifier-telegram",
+      "title": "Telegram",
+      "description": "Sends notifications to Telegram chats through a bot.",
+      "repository": "https://github.com/runnerty/notifier-telegram",
+      "tags": ["chat", "telegram", "messaging"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/notifier-twilio",
+      "title": "Twilio SMS",
+      "description": "Sends notifications as SMS with Twilio.",
+      "repository": "https://github.com/runnerty/notifier-twilio",
+      "tags": ["sms", "twilio", "messaging"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "name": "@runnerty/trigger-schedule",
+      "title": "Schedule",
+      "description": "Starts chains on a schedule: a cron expression with a time zone, or a date.",
+      "repository": "https://github.com/runnerty/trigger-schedule",
+      "tags": ["schedule", "cron", "time"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/trigger-server",
+      "title": "Server",
+      "description": "Starts chains when an HTTP request arrives at an endpoint of a server declared in the config.",
+      "repository": "https://github.com/runnerty/trigger-server",
+      "tags": ["http", "webhook", "server"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/trigger-immediate",
+      "title": "Immediate",
+      "description": "Starts its chains right away when Runnerty starts; meant for internal testing.",
+      "repository": "https://github.com/runnerty/trigger-immediate",
+      "tags": ["testing", "utility"],
+      "runnerty": {
+        "4": {
+          "tag": "next",
+          "range": "^4.0.0-alpha.0",
+          "status": "alpha"
+        },
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/trigger-file-watcher",
+      "title": "File watcher",
+      "description": "Starts chains when files are added, changed or deleted in a path.",
+      "repository": "https://github.com/runnerty/trigger-file-watcher",
+      "tags": ["files", "watch", "events"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^3.0.0"
+        }
+      }
+    },
+    {
+      "name": "@runnerty/trigger-twitter",
+      "title": "Twitter",
+      "description": "Starts chains for tweets of a hashtag, streamed from Twitter.",
+      "repository": "https://github.com/runnerty/trigger-twitter",
+      "tags": ["social", "twitter", "events"],
+      "runnerty": {
+        "3": {
+          "tag": "latest",
+          "range": "^1.0.0"
+        }
+      }
+    }
+  ]
+}
